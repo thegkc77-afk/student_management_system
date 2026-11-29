@@ -19,7 +19,13 @@ const seedAdmin = async () => {
     const existingUser = await User.findOne({ email: adminEmail });
 
     if (existingUser) {
-      console.log(`Admin account already exists for email: ${adminEmail} (role: ${existingUser.role})`);
+      if (existingUser.role !== 'admin') {
+        existingUser.role = 'admin';
+        await existingUser.save();
+        console.log(`Existing account ${adminEmail} promoted to role: admin`);
+      } else {
+        console.log(`Admin account already exists for email: ${adminEmail} (role: ${existingUser.role})`);
+      }
       await mongoose.connection.close();
       process.exit(0);
     }

@@ -139,6 +139,29 @@ export default function AuthForm({ onAuthSuccess }) {
                 : 'Create Student Account'}
           </button>
         </form>
+
+        {mode === 'login' && (
+          <div className="admin-hint">
+            <div className="admin-hint-header">
+              <span>Admin Access</span>
+              <button
+                type="button"
+                className="admin-fill-btn"
+                onClick={() =>
+                  setForm((prev) => ({
+                    ...prev,
+                    email: 'admin@studentmgmt.com',
+                    password: 'Admin@1234'
+                  }))
+                }
+              >
+                Fill Admin
+              </button>
+            </div>
+            <div>Email: <code>admin@studentmgmt.com</code></div>
+            <div>Password: <code>Admin@1234</code></div>
+          </div>
+        )}
       </div>
     </div>
   );
