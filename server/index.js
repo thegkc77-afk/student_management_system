@@ -1,5 +1,6 @@
 require('dotenv').config();
 const express = require('express');
+const cors = require('cors');
 const connectDB = require('./config/db');
 const authRoutes = require('./routes/authRoutes');
 const studentRoutes = require('./routes/studentRoutes');
@@ -8,6 +9,9 @@ const app = express();
 
 // Connect to MongoDB
 connectDB();
+
+// Enable CORS for frontend requests
+app.use(cors());
 
 // Middleware to parse JSON request bodies
 app.use(express.json());
